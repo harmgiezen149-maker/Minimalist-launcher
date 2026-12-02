@@ -68,6 +68,9 @@ accessibility events is collected or stored.
 - **Accessible** — every button is at least 48 × 48 dp and announced as a
   button by TalkBack; the drawer's drum effect keeps 4.5:1 contrast and
   stays flat when animations are switched off.
+- **Headset button → Claude** — the voice-assistant button of a
+  Bluetooth headset (Shokz, Galaxy Buds…) can open Claude instead of
+  Bixby or Google. See "Headset voice button opens Claude" below.
 - **Backup** — export all settings to a file and import them again, for a
   new phone or a reinstall.
 - **Last crash** — if the launcher ever crashes, Settings shows the error so
@@ -136,6 +139,25 @@ way to remove apps from that list. If apps sometimes vanish from it:
 4. Device Care › Auto optimisation: turn off the automatic restart and
    memory clean-up.
 5. Switch the home app to One UI Home and back, then restart the phone.
+
+### Headset voice button opens Claude
+
+The side key follows Settings › Apps › Default apps › Digital assistant
+app, but a Bluetooth headset's voice button does not: it sends a voice
+command that on Samsung only Bixby and Google answer. The launcher answers
+it as well ("Claude (via launcher)") and passes it to the default
+assistant, exactly like the side key, falling back to opening Claude.
+
+1. Set Claude as the digital assistant app (and the side key's long press
+   to "Digital assistant", if you want that too).
+2. Settings › Apps › Bixby Voice › Set as default › Clear defaults. Do the
+   same for Google if it was picked with "Always" before.
+3. Press the headset's voice button. In "Complete action with" pick
+   **Claude (via launcher)** › **Always**.
+
+Unlocked phone only: Claude does not work on the lock screen. To undo,
+clear the defaults of Minimalist Launcher the same way; check afterwards
+that it is still the home app.
 
 ### System-wide grayscale (optional, power users)
 

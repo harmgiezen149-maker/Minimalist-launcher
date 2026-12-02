@@ -31,6 +31,13 @@
         <item name="android:colorBackgroundCacheHint">@null</item>
     </style>
 
+    <!-- Headset voice button hand-off (voice/AssistantBridgeActivity): an
+         invisible window without animation, so only the assistant shows. -->
+    <style name="Theme.MiniLauncher.Bridge" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
     <!-- CRT text style: green text. The shade differs per theme (colors.xml
          and values-night/colors.xml) so it stays readable on white too. -->
     <style name="ThemeOverlay.MiniLauncher.Crt" parent="">

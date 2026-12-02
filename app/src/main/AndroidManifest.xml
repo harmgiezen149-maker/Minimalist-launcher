@@ -92,6 +92,28 @@
         <activity android:name=".ui.settings.ScheduleEditorActivity" android:exported="false" />
         <activity android:name=".ui.onboarding.OnboardingActivity" android:exported="false" />
 
+        <!--
+            The voice-assistant button of a Bluetooth headset sends
+            VOICE_COMMAND. Answering it puts this screen in the "Complete
+            action with" sheet next to Bixby and Google; it hands the request
+            to the default digital assistant (Claude). Its own task and
+            affinity keep the home screen from coming forward with it.
+        -->
+        <activity
+            android:name=".voice.AssistantBridgeActivity"
+            android:label="@string/voice_bridge_label"
+            android:theme="@style/Theme.MiniLauncher.Bridge"
+            android:exported="true"
+            android:taskAffinity=""
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VOICE_COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".blocking.AppBlockerAccessibilityService"
             android:exported="false"
